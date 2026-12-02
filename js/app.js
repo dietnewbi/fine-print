@@ -36,14 +36,14 @@ function flag(kind, why, quote) { const d = el('div', `flag ${kind}`); d.append(
 
 function render({ findings, plan, trace }) {
   $('empty').hidden = true; $('result').hidden = false;
-  const V = { go: ['go', 'You can enter', 'No blocker found in the verified clauses.'], check: ['check', 'Enter — but check the warnings', 'Something already closed or a date is unclear.'], blocked: ['blocked', 'You cannot enter as you are', 'A verified clause rules you out.'] }[plan.verdict];
+  const V = { go: ['go', 'You can enter', 'No blocker found in the verified clauses.'], check: ['check', 'Enter, but check the warnings', 'Something already closed or a date is unclear.'], blocked: ['blocked', 'You cannot enter as you are', 'A verified clause rules you out.'] }[plan.verdict];
   const v = $('verdict'); v.className = `verdict ${V[0]}`; v.replaceChildren(document.createTextNode(V[1]), el('small', null, V[2]));
   $('blockers').replaceChildren(...plan.blockers.map((b) => flag('block', b.why, b.quote)));
   $('warnings').replaceChildren(...plan.warnings.map((w) => flag('warn', w.why, w.quote)));
   $('timeline').replaceChildren(...(plan.timeline.length ? plan.timeline.map((t) => {
-    const li = el('li', t.past ? 'past' : null); li.append(el('span', `kind ${t.kind}`, t.kind), el('b', null, t.local), document.createTextNode(` — ${t.action}${t.past ? ' (closed)' : ''}`), el('span', 'quote', t.quote)); return li;
+    const li = el('li', t.past ? 'past' : null); li.append(el('span', `kind ${t.kind}`, t.kind), el('b', null, t.local), document.createTextNode(` · ${t.action}${t.past ? ' (closed)' : ''}`), el('span', 'quote', t.quote)); return li;
   }) : [el('li', null, 'No date with a clear time zone was found.')]));
-  $('checklist').replaceChildren(...(plan.checklist.length ? plan.checklist.map((c) => { const li = el('li'); li.append(el('b', null, c.todo), document.createTextNode(c.when ? ` — by ${c.when}` : ''), el('span', 'quote', c.quote)); return li; }) : [el('li', null, 'Nothing left to do before a future deadline.')]));
+  $('checklist').replaceChildren(...(plan.checklist.length ? plan.checklist.map((c) => { const li = el('li'); li.append(el('b', null, c.todo), document.createTextNode(c.when ? ` · by ${c.when}` : ''), el('span', 'quote', c.quote)); return li; }) : [el('li', null, 'Nothing left to do before a future deadline.')]));
   const ok = findings.filter((f) => f.verified).length;
   $('tally').textContent = `${ok} verified · ${findings.length - ok} rejected`;
   // One line per (field, quote, verified, source): five countries from one sentence → "Ghana, Kenya, …" under one quote
@@ -55,9 +55,9 @@ function render({ findings, plan, trace }) {
     groups.set(k, g);
   }
   $('evidence').replaceChildren(...[...groups.values()].map((f) => {
-    const li = el('li'); li.append(el('span', f.verified ? 'ok' : 'no', f.verified ? '✓ ' : '✗ '), el('span', `kind ${f.kind || ''}`, f.field.replace('_', ' ')), document.createTextNode(f.values.length ? ` ${[...new Set(f.values)].join(', ')}` : ''), el('span', 'quote', f.quote)); if (f.source === 'llm') li.append(el('small', null, ' (LLM)')); if (!f.verified) li.append(el('small', 'no', ' — quote not found in the rules, ignored')); return li;
+    const li = el('li'); li.append(el('span', f.verified ? 'ok' : 'no', f.verified ? '✓ ' : '✗ '), el('span', `kind ${f.kind || ''}`, f.field.replace('_', ' ')), document.createTextNode(f.values.length ? ` ${[...new Set(f.values)].join(', ')}` : ''), el('span', 'quote', f.quote)); if (f.source === 'llm') li.append(el('small', null, ' (LLM)')); if (!f.verified) li.append(el('small', 'no', ' · quote not found in the rules, ignored')); return li;
   }));
-  $('trace').replaceChildren(...trace.map((t) => el('li', null, `${t.ok ? '✓' : '✗'} ${t.agent} — ${t.ms} ms — ${t.note}`)));
+  $('trace').replaceChildren(...trace.map((t) => el('li', null, `${t.ok ? '✓' : '✗'} ${t.agent} · ${t.ms} ms · ${t.note}`)));
   quiz();
 }
 
@@ -72,8 +72,8 @@ function quiz() {
     const answer = (saysReal) => {
       const j = judge(source, c, saysReal); done++; if (j.correct) right++;
       li.querySelectorAll('button').forEach((b) => { b.disabled = true; });
-      li.append(el('span', j.correct ? 'ok' : 'no', j.correct ? ' ✓ ' : ' ✗ '), el('small', null, j.found ? 'The verifier found this sentence in the rules.' : 'Not in the rules — the verifier would have rejected it.'));
-      if (done === cards.length) $('quiz-score').textContent = `${right} / ${cards.length} — Fine Print only acts on sentences it can find.`;
+      li.append(el('span', j.correct ? 'ok' : 'no', j.correct ? ' ✓ ' : ' ✗ '), el('small', null, j.found ? 'The verifier found this sentence in the rules.' : 'Not in the rules. The verifier would have rejected it.'));
+      if (done === cards.length) $('quiz-score').textContent = `${right} / ${cards.length}. Fine Print only acts on sentences it can find.`;
     };
     const a = el('button', null, 'Real'), b = el('button', null, 'Invented'); a.type = b.type = 'button';
     a.addEventListener('click', () => answer(true)); b.addEventListener('click', () => answer(false));

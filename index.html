@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Fine Print — read the hackathon rules before they read you</title>
-  <meta name="description" content="Multi-agent rules auditor: paste a hackathon's official rules and get the deadlines in your time zone, the perks that close early, and the clauses that disqualify you — every claim backed by a verbatim quote." />
+  <title>Fine Print · read the hackathon rules before they read you</title>
+  <meta name="description" content="Multi-agent rules auditor: paste a hackathon's official rules and get the deadlines in your time zone, the perks that close early, and the clauses that disqualify you. Every claim backed by a verbatim quote." />
   <link rel="stylesheet" href="css/app.css" />
 </head>
 <body>
   <header class="top">
     <div>
       <h1>Fine Print</h1>
-      <p class="sub">Paste a hackathon's official rules. Four agents read them for <b>you</b> — your country, your time zone — and every claim comes with the exact sentence that proves it.</p>
+      <p class="sub">Paste a hackathon's rules. Four agents read them for <b>you</b>, and every claim shows the sentence that proves it.</p>
     </div>
     <a class="gh" href="https://github.com/dietnewbi/fine-print" target="_blank" rel="noreferrer">Source on GitHub</a>
   </header>
@@ -38,7 +38,7 @@
 
       <details class="llm">
         <summary>Optional: add an LLM reader (your own key)</summary>
-        <p class="hint">Without a key the offline reader runs alone. With a key, an LLM reader runs too — its findings still have to pass the verifier. The key stays in this browser tab (sessionStorage) and is sent only to the provider you pick.</p>
+        <p class="hint">Its findings still face the verifier. The key stays in this tab and goes only to that provider.</p>
         <div class="profile">
           <label>Provider
             <select id="provider">
@@ -70,7 +70,7 @@
         <h2>Evidence <small id="tally"></small></h2>
         <ul id="evidence" class="evidence"></ul>
         <h2>Trust test <small>would you have believed the AI?</small> <button id="quiz-new" class="link" type="button">New round</button></h2>
-        <p class="hint">Some of these clauses are real, some were invented by changing one number, country or "not". Mark each one — the verifier answers.</p>
+        <p class="hint">Two were invented by changing one number, country or "not". Spot them.</p>
         <ol id="quiz" class="quiz"></ol>
         <p id="quiz-score" class="hint"></p>
         <h2>Agent trace</h2>
@@ -79,7 +79,7 @@
     </section>
   </main>
 
-  <footer class="foot">Fine Print does not give legal advice — it points you at the sentences that matter. Built for the Zyrelyx Global AI Hackathon, Dec 2026.</footer>
+  <footer class="foot">Not legal advice. Built for the Zyrelyx Global AI Hackathon, Dec 2026.</footer>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

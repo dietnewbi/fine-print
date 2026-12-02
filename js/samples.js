@@ -2,7 +2,7 @@
 // costs real participants their entry: an early-closing perk, a country whitelist, and an in-person requirement.
 export const SAMPLES = {
   credits: {
-    title: 'Spooky Build Jam — free credits close early',
+    title: 'Spooky Build Jam · free credits close early',
     text: `SPOOKY BUILD JAM — OFFICIAL RULES
 
 Eligibility. The Jam is open to individuals who are at least the age of majority where they reside. The Jam is void where prohibited and is not open to residents of North Korea, Iran, Syria, Cuba or the Crimea region.
@@ -18,7 +18,7 @@ Teams. Entrants may participate individually or in teams of up to 4 members.
 Judging. Projects are scored on Potential Value (30%), Implementation (40%) and Quality of the Idea (30%). Winners will be announced on or around December 18, 2026.`,
   },
   whitelist: {
-    title: 'Savanna Data Challenge — only some countries may enter',
+    title: 'Savanna Data Challenge · only some countries may enter',
     text: `SAVANNA DATA CHALLENGE
 
 Who can enter. This challenge is open only to residents of Kenya, Nigeria, Ghana, Rwanda and South Africa who are 18 years or older. Employees of the sponsor are not eligible.
@@ -32,7 +32,7 @@ Submissions. Each team may make up to 10 submissions per day. Winning teams must
 Teams. Teams of up to 4 members are allowed.`,
   },
   inperson: {
-    title: 'Harbour Hack Night — you have to be there',
+    title: 'Harbour Hack Night · you have to be there',
     text: `HARBOUR HACK NIGHT 2027
 
 Format. Harbour Hack Night is an in-person event held at the venue in Busan. Participants must attend the full 12-hour session; there is no online track.

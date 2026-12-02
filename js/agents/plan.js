@@ -32,20 +32,20 @@ export function plan(findings = [], profile = {}) {
   // Whitelist ("open only to residents of …"): if the rules name allowed countries and mine isn't one of them, I'm out.
   const allowed = ok.filter((f) => f.field === 'allowed_country');
   const same = (v) => v.toLowerCase() === me || (me === 'south korea' && v === 'Korea');
-  if (me && allowed.length && !allowed.some((f) => same(f.value))) blockers.push({ why: `Only residents of ${[...new Set(allowed.map((f) => f.value))].join(', ')} may enter — ${country} is not on the list`, quote: allowed[0].quote });
+  if (me && allowed.length && !allowed.some((f) => same(f.value))) blockers.push({ why: `Only residents of ${[...new Set(allowed.map((f) => f.value))].join(', ')} may enter. ${country} is not on the list`, quote: allowed[0].quote });
 
   const inPerson = ok.find((f) => f.field === 'in_person');
   if (inPerson && !inPersonOk) blockers.push({ why: 'Requires in-person attendance', quote: inPerson.quote });
 
   const dated = ok.filter((f) => f.field === 'deadline');
-  for (const f of dated.filter((d) => !d.utc && ['perk', 'registration', 'submission'].includes(d.kind))) warnings.push({ why: `Date without a clear time or time zone: "${f.value}" — ask the organiser before you rely on it`, quote: f.quote });
+  for (const f of dated.filter((d) => !d.utc && ['perk', 'registration', 'submission'].includes(d.kind))) warnings.push({ why: `Date without a clear time or time zone: "${f.value}". Ask the organiser before you rely on it`, quote: f.quote });
 
   const timeline = dated.filter((d) => d.utc).map((d) => ({ kind: d.kind, utc: d.utc, local: local(d.utc, tz), past: d.utc < now, action: ACTION[d.kind] || ACTION.date, quote: d.quote }))
     .sort((a, b) => a.utc.localeCompare(b.utc) || (KIND_ORDER[a.kind] ?? 9) - (KIND_ORDER[b.kind] ?? 9));
 
   const submit = timeline.filter((t) => t.kind === 'submission').at(-1);
   for (const t of timeline.filter((x) => !x.past && (x.kind === 'perk' || x.kind === 'registration') && submit && x.utc < submit.utc)) {
-    warnings.push({ why: `${t.action} closes ${t.local} — before the submission deadline (${submit.local})`, quote: t.quote, early: true });
+    warnings.push({ why: `${t.action} closes ${t.local}, before the submission deadline (${submit.local})`, quote: t.quote, early: true });
   }
   for (const t of timeline.filter((x) => x.past && (x.kind === 'perk' || x.kind === 'registration'))) {
     warnings.push({ why: `${t.action} already closed (${t.local})`, quote: t.quote, missed: true });
