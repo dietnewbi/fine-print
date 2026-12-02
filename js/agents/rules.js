@@ -66,7 +66,8 @@ export function readRules(text = '') {
   const sents = sentences(text);
   const dates = findDates(text);
   for (const s of sents) {
-    for (const [field, re] of RULES) if (re.test(s.text)) found.push({ field, value: s.text, quote: s.text, index: s.index });
+    // A bare heading ("Eligibility.") proves nothing — only real sentences become findings
+    if (s.text.split(/\s+/).length >= 3) for (const [field, re] of RULES) if (re.test(s.text)) found.push({ field, value: s.text, quote: s.text, index: s.index });
     for (const c of excludedCountries(s.text)) found.push({ field: 'excluded_country', value: c, quote: s.text, index: s.index });
     for (const c of allowedCountries(s.text)) found.push({ field: 'allowed_country', value: c, quote: s.text, index: s.index });
     const tm = /teams? of (?:up to )?(\d+)|up to (\d+) (?:members|participants)/i.exec(s.text);

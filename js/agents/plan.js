@@ -52,7 +52,7 @@ export function plan(findings = [], profile = {}) {
 
   const checklist = [];
   for (const t of timeline.filter((x) => !x.past && ['perk', 'registration', 'submission'].includes(x.kind))) checklist.push({ when: t.local, utc: t.utc, todo: t.action, quote: t.quote });
-  for (const f of ok.filter((x) => x.field === 'deliverable')) checklist.push({ when: submit ? submit.local : '', utc: submit ? submit.utc : '', todo: `Prepare: ${f.value}`, quote: f.quote });
+  for (const f of ok.filter((x) => x.field === 'deliverable' && !/\boptional\b|not required|may (also )?include/i.test(x.quote))) checklist.push({ when: submit ? submit.local : '', utc: submit ? submit.utc : '', todo: `Prepare: ${f.value}`, quote: f.quote });
 
   // No submission AND no registration deadline found → we can't tell you when to act → "check"
   const actionable = timeline.some((t) => t.kind === 'submission' || t.kind === 'registration');
