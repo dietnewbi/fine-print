@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fine Print — read the hackathon rules before they read you</title>
+  <meta name="description" content="Multi-agent rules auditor: paste a hackathon's official rules and get the deadlines in your time zone, the perks that close early, and the clauses that disqualify you — every claim backed by a verbatim quote." />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Fine Print</h1>
+      <p class="sub">Paste a hackathon's official rules. Four agents read them for <b>you</b> — your country, your time zone — and every claim comes with the exact sentence that proves it.</p>
+    </div>
+    <a class="gh" href="https://github.com/dietnewbi/fine-print" target="_blank" rel="noreferrer">Source on GitHub</a>
+  </header>
+
+  <main class="grid">
+    <section class="card input">
+      <div class="row">
+        <span class="label">Try a sample</span>
+        <div id="samples" class="chips"></div>
+      </div>
+      <label class="label" for="rules">Official rules text</label>
+      <textarea id="rules" spellcheck="false" placeholder="Paste the full rules page here (Eligibility, Timeline, Submission requirements…)"></textarea>
+
+      <div class="profile">
+        <label>Your country
+          <select id="country"></select>
+        </label>
+        <label>Your time zone
+          <input id="tz" list="tzs" />
+          <datalist id="tzs"></datalist>
+        </label>
+        <label class="check"><input id="inperson" type="checkbox" /> I can attend in person</label>
+      </div>
+
+      <details class="llm">
+        <summary>Optional: add an LLM reader (your own key)</summary>
+        <p class="hint">Without a key the offline reader runs alone. With a key, an LLM reader runs too — its findings still have to pass the verifier. The key stays in this browser tab (sessionStorage) and is sent only to the provider you pick.</p>
+        <div class="profile">
+          <label>Provider
+            <select id="provider">
+              <option value="anthropic">Anthropic</option>
+              <option value="gemini">Google Gemini</option>
+              <option value="openai">OpenAI-compatible</option>
+            </select>
+          </label>
+          <label>Model <input id="model" placeholder="default for provider" /></label>
+          <label>Base URL <input id="base" placeholder="OpenAI-compatible only" /></label>
+          <label>API key <input id="key" type="password" autocomplete="off" /></label>
+        </div>
+      </details>
+
+      <button id="run" class="run" type="button">Read the fine print</button>
+      <p id="err" class="err" role="alert"></p>
+    </section>
+
+    <section class="card output" aria-live="polite">
+      <div id="empty" class="empty">Pick a sample or paste rules, then press <b>Read the fine print</b>.</div>
+      <div id="result" hidden>
+        <div id="verdict" class="verdict"></div>
+        <div id="blockers"></div>
+        <div id="warnings"></div>
+        <h2>Timeline <small>in your time zone</small> <button id="ics" class="link" type="button">Add to calendar (.ics)</button></h2>
+        <ol id="timeline" class="timeline"></ol>
+        <h2>Checklist</h2>
+        <ul id="checklist" class="checklist"></ul>
+        <h2>Evidence <small id="tally"></small></h2>
+        <ul id="evidence" class="evidence"></ul>
+        <h2>Agent trace</h2>
+        <ol id="trace" class="trace"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Fine Print does not give legal advice — it points you at the sentences that matter. Built for the Zyrelyx Global AI Hackathon, Dec 2026.</footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
