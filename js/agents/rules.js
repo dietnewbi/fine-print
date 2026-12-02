@@ -18,7 +18,8 @@ export function sentences(text = '') {
 }
 
 const KIND_OF_DATE = [
-  ['perk', /credit|voucher|promo|coupon|free (trial|access)|request (form|access)/i],
+  ['expiry', /expire|expiry|expiration|must be (redeemed|used) by|valid until/i],
+  ['perk',/credit|voucher|promo|coupon|free (trial|access)|request (form|access)/i],
   ['registration', /regist|sign[- ]?up|entry deadline|join|enrol|apply|application|team (merger|formation)|teams? must be formed/i],
   ['results', /winners?|results?|announc|notified/i],
   ['submission', /submi|deadline|closes|due|upload|final (entry|version)/i],

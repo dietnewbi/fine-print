@@ -30,7 +30,7 @@ test('reader — sentences keep "/.kiro", countries: exclusions vs whitelists', 
   assert.deepEqual(allowedCountries('Open to residents of South Korea aged 19 or older.'), ['South Korea']);
   const f = readRules(SAMPLES.credits.text);
   const kinds = f.filter((x) => x.field === 'deadline').map((x) => x.kind);
-  assert.deepEqual(kinds, ['event', 'submission', 'perk', 'perk', 'results']);
+  assert.deepEqual(kinds, ['event', 'submission', 'perk', 'expiry', 'results']);
   assert.ok(f.some((x) => x.field === 'team_max' && x.value === 4));
 });
 

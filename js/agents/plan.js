@@ -2,9 +2,10 @@
 // and which dates come first in MY time zone. It only ever reads verified findings.
 import { local } from './time.js';
 
-const KIND_ORDER = { perk: 0, registration: 1, submission: 2, event: 3, judging: 4, results: 5, date: 6 };
+const KIND_ORDER = { perk: 0, registration: 1, submission: 2, expiry: 3, event: 4, judging: 5, results: 6, date: 7 };
 const ACTION = {
   perk: 'Claim the participant perk (credits / free access)',
+  expiry: 'Use / redeem the perk before it expires',
   registration: 'Register / join',
   submission: 'Submit',
   event: 'Event',
@@ -51,7 +52,7 @@ export function plan(findings = [], profile = {}) {
   }
 
   const checklist = [];
-  for (const t of timeline.filter((x) => !x.past && ['perk', 'registration', 'submission'].includes(x.kind))) checklist.push({ when: t.local, utc: t.utc, todo: t.action, quote: t.quote });
+  for (const t of timeline.filter((x) => !x.past && ['perk', 'registration', 'submission', 'expiry'].includes(x.kind))) checklist.push({ when: t.local, utc: t.utc, todo: t.action, quote: t.quote });
   for (const f of ok.filter((x) => x.field === 'deliverable' && !/\boptional\b|not required|may (also )?include/i.test(x.quote))) checklist.push({ when: submit ? submit.local : '', utc: submit ? submit.utc : '', todo: `Prepare: ${f.value}`, quote: f.quote });
 
   // No submission AND no registration deadline found → we can't tell you when to act → "check"

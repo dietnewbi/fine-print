@@ -48,7 +48,7 @@ h2 small { font-weight: 400; color: var(--muted); font-size: 13px; }
 .timeline li, .checklist li, .evidence li { margin: 6px 0; }
 .timeline .past { color: var(--muted); text-decoration: line-through; }
 .kind { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 6px; border-radius: 6px; background: #efeee8; margin-right: 6px; }
-.kind.perk, .kind.registration { background: var(--check-bg); color: var(--check); }
+.kind.perk, .kind.registration, .kind.expiry { background: var(--check-bg); color: var(--check); }
 .kind.submission { background: #e5ecfd; color: var(--accent); }
 .ok { color: var(--go); font-weight: 700; }
 .no { color: var(--block); font-weight: 700; }
