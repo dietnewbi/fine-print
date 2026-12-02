@@ -87,3 +87,36 @@ test('orchestrator — LLM failure falls back, LLM fabrications are rejected, de
   assert.equal(timeLLM([{ field: 'deadline', value: 'Dec 4, 2026 @ 2:00pm PST', quote: 'x' }])[0].utc, '2026-12-04T22:00:00.000Z');
   await assert.rejects(run({ text: 'too short', profile: {} }), /Paste the full rules/);
 });
+
+// ---- Trust test (quiz) ----
+import { makeRound, invent, judge, rng } from '../js/agents/quiz.js';
+
+test('trust test: real cards are in the rules, invented cards are not — and the verifier is the judge', async () => {
+  const s = SAMPLES[Object.keys(SAMPLES)[0]];
+  const r = await run({ text: s.text, profile: { country: 'South Korea', tz: 'Asia/Seoul', inPersonOk: false, now: '2026-12-01T00:00:00Z' } });
+  const cards = makeRound(s.text, r.findings, rng(7));
+  assert.ok(cards.length >= 4 && cards.length <= 6);
+  assert.ok(cards.some((c) => !c.real), 'at least one invented clause');
+  for (const c of cards) {
+    assert.equal(locate(s.text, c.text) >= 0, c.real, c.text);
+    assert.equal(judge(s.text, c, c.real).correct, true);
+    assert.equal(judge(s.text, c, !c.real).correct, false);
+  }
+});
+
+test('invent changes a number, a country or a negation', () => {
+  assert.equal(invent('Teams may have up to 4 members.', () => 0), 'Teams may have up to 7 members.');
+  assert.notEqual(invent('Residents of Kenya are not eligible.', () => 0.4), 'Residents of Kenya are not eligible.');
+  assert.equal(invent('Residents of Kenya are not eligible.', () => 0.9), 'Residents of Kenya are eligible.');
+});
+
+test('trust test never shows an invented clause next to its source sentence', async () => {
+  for (const s of Object.values(SAMPLES)) {
+    const r = await run({ text: s.text, profile: { country: 'South Korea', tz: 'Asia/Seoul', inPersonOk: false, now: '2026-12-01T00:00:00Z' } });
+    for (let seed = 1; seed < 20; seed++) {
+      const cards = makeRound(s.text, r.findings, rng(seed));
+      const shown = new Set(cards.filter((c) => c.real).map((c) => c.text));
+      for (const c of cards.filter((x) => !x.real)) assert.ok(!shown.has(c.from), c.from);
+    }
+  }
+});

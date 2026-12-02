@@ -3,6 +3,7 @@ import { run } from './orchestrator.js';
 import { ics } from './agents/plan.js';
 import { COUNTRIES } from './agents/rules.js';
 import { SAMPLES } from './samples.js';
+import { makeRound, judge } from './agents/quiz.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -57,6 +58,27 @@ function render({ findings, plan, trace }) {
     const li = el('li'); li.append(el('span', f.verified ? 'ok' : 'no', f.verified ? '✓ ' : '✗ '), el('span', `kind ${f.kind || ''}`, f.field.replace('_', ' ')), document.createTextNode(f.values.length ? ` ${[...new Set(f.values)].join(', ')}` : ''), el('span', 'quote', f.quote)); if (f.source === 'llm') li.append(el('small', null, ' (LLM)')); if (!f.verified) li.append(el('small', 'no', ' — quote not found in the rules, ignored')); return li;
   }));
   $('trace').replaceChildren(...trace.map((t) => el('li', null, `${t.ok ? '✓' : '✗'} ${t.agent} — ${t.ms} ms — ${t.note}`)));
+  quiz();
+}
+
+// ---- Trust test: real vs invented clauses, judged by the verifier ----
+function quiz() {
+  if (!last) return;
+  const source = $('rules').value, cards = makeRound(source, last.findings);
+  let done = 0, right = 0;
+  $('quiz-score').textContent = cards.length ? '' : 'Not enough verified clauses for a round.';
+  $('quiz').replaceChildren(...cards.map((c) => {
+    const li = el('li'); li.append(el('span', 'q', c.text));
+    const answer = (saysReal) => {
+      const j = judge(source, c, saysReal); done++; if (j.correct) right++;
+      li.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+      li.append(el('span', j.correct ? 'ok' : 'no', j.correct ? ' ✓ ' : ' ✗ '), el('small', null, j.found ? 'The verifier found this sentence in the rules.' : 'Not in the rules — the verifier would have rejected it.'));
+      if (done === cards.length) $('quiz-score').textContent = `${right} / ${cards.length} — Fine Print only acts on sentences it can find.`;
+    };
+    const a = el('button', null, 'Real'), b = el('button', null, 'Invented'); a.type = b.type = 'button';
+    a.addEventListener('click', () => answer(true)); b.addEventListener('click', () => answer(false));
+    li.append(a, b); return li;
+  }));
 }
 
 async function go() {
@@ -70,6 +92,7 @@ async function go() {
 }
 
 $('run').addEventListener('click', go);
+$('quiz-new').addEventListener('click', quiz);
 $('ics').addEventListener('click', () => {
   if (!last) return;
   const blob = new Blob([ics(last.plan.timeline, 'Hackathon')], { type: 'text/calendar' });

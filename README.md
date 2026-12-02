@@ -36,6 +36,7 @@ flowchart LR
 | Verifier | `js/agents/verify.js` | Normalises whitespace/quotes/case and looks for each quote in the source. A deadline's own date must appear inside its quote. Unverified findings are shown (struck) but never reach the planner. |
 | Planner | `js/agents/plan.js` | Your country vs exclusions and whitelists; in-person vs your choice; perks/registration that close before submission; anything already closed; checklist; RFC 5545 calendar with a 1-day alarm. |
 | Orchestrator | `js/orchestrator.js` | Runs the agents, times each step, records the trace shown in the UI, and falls back when the LLM path fails. |
+| Trust test | `js/agents/quiz.js` | A short game for first-time AI users: four real clauses and two invented ones (one number, country or "not" changed — never shown next to their source). You mark each "real" or "invented"; the verifier, not the card label, gives the answer. |
 
 ## Run it
 
